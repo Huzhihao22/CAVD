@@ -13,7 +13,7 @@ run_go_enrichment <- function(cluster_id) {
                      OrgDb = org.Hs.eg.db)$ENTREZID
   go_res <- enrichGO(gene = entrez_ids,
                      OrgDb = org.Hs.eg.db,
-                     ont = "BP",  # 可选 "CC", "MF"
+                     ont = "BP",  
                      pAdjustMethod = "BH",
                      pvalueCutoff = 1,
                      qvalueCutoff = 1)
@@ -347,7 +347,6 @@ plotDAbeeswarm_self(nood_anno_2_sub,group.by = "predicted.celltype.l2")
 
 
 # cellchat ----------------------------------------------------------------
-#稍微降采样至每个细胞类型最多100,000细胞，避免无法计算
 Idents(sc_valve_disease) <- sc_valve_disease$subtype
 sc_valve_disease <- subset(sc_valve_disease,downsample=100000)
 cellChat_disease <- createCellChat(object = sc_valve_disease, group.by = "subtype", assay = "RNA")
